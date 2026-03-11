@@ -5,47 +5,39 @@ import { useRef } from "react";
 
 const experiences = [
   {
-    period: "2024",
-    title: "Software Developer Intern",
-    company: "Odoo India",
+    period: "July 2025 — Present",
+    title: "Software Developer",
+    company: "Odoo India Pvt. Ltd.",
     location: "Gandhinagar, Gujarat",
     description:
-      "Developed enterprise-scale ERP solutions, building custom modules and business logic for real-world applications.",
-    highlights: [
-      "Built Estate Management System from scratch",
-      "Converted OWL components to Python wizards",
-      "Implemented custom rental pricing logic",
-      "Worked with cross-functional teams",
-    ],
-    current: false,
-  },
-  {
-    period: "2023 — Present",
-    title: "Full-Stack Developer",
-    company: "Freelance / Personal Projects",
-    location: "Remote",
-    description:
-      "Building production-ready applications with modern frameworks, focusing on clean architecture and user experience.",
-    highlights: [
-      "Developed expense management applications",
-      "Built habit tracking and productivity tools",
-      "Implemented REST APIs and database systems",
-      "Created responsive, accessible interfaces",
-    ],
+      "Building and maintaining large scale enterprise ERP software on Odoo across the full stack Python backend, PostgreSQL, and OWL 2.0 frontend components. Working in agile teams to make production ready features end to end.",
     current: true,
   },
   {
-    period: "2020 — 2024",
-    title: "B.E. Computer Engineering",
-    company: "Gujarat Technological University",
-    location: "India",
+    period: "Jan 2025 — June 2025",
+    title: "Software Development Intern",
+    company: "Odoo India Pvt. Ltd.",
+    location: "Gandhinagar, Gujarat",
     description:
-      "Studied core computer science fundamentals with focus on practical software development.",
-    highlights: [
-      "Strong foundation in DSA and algorithms",
-      "Database systems and software engineering",
-      "Team projects and technical presentations",
-    ],
+      "Joined Odoo's technical team as an intern, onboarding into large scale ERP development. Built and delivered features from scratch learning Odoo's framework, Python ORM patterns, and the discipline of writing code that survives production.",
+    current: false,
+  },
+  {
+    period: "May 2024 — July 2024",
+    title: "Software Development Intern",
+    company: "DataLigence Infotech Pvt. Ltd.",
+    location: "Ahmedabad, Gujarat",
+    description:
+      "Contributed to a live trading dashboard project, integrating financial APIs and improving data visualisation features for real-time market data.",
+    current: false,
+  },
+  {
+    period: "2021 — 2025",
+    title: "B.Tech, Computer Science & Engineering",
+    company: "Pandit Deendayal Energy University",
+    location: "Gandhinagar, Gujarat",
+    description:
+      "Studied core CS fundamentals with a strong focus on practical software engineering. Final year thesis project: a Real Estate Management System built as a full Odoo module.",
     current: false,
   },
 ];
@@ -58,10 +50,7 @@ export default function Experience() {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.2,
-      },
+      transition: { staggerChildren: 0.2, delayChildren: 0.2 },
     },
   };
 
@@ -70,10 +59,7 @@ export default function Experience() {
     visible: {
       opacity: 1,
       y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.22, 1, 0.36, 1] as const,
-      },
+      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
     },
   };
 
@@ -90,98 +76,115 @@ export default function Experience() {
             variants={itemVariants}
             className="mono text-sm text-[var(--accent)] mb-4 block"
           >
-            04 / Experience
+            03 / Experience
           </motion.span>
 
-          <motion.h2
-            variants={itemVariants}
-            className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--foreground)] mb-16"
-          >
+          <motion.h2 variants={itemVariants} className="section-heading">
             Where I&apos;ve worked
           </motion.h2>
 
-          <div className="relative border-l border-[var(--border)] ml-3 md:ml-0 md:border-l-0">
-            {/* Timeline Line (Desktop) */}
-            <motion.div
-              className="absolute left-0 top-0 bottom-0 w-px bg-[var(--border)] hidden md:block"
-              style={{ left: '30%' }}
-              initial={{ scaleY: 0 }}
-              animate={isInView ? { scaleY: 1 } : { scaleY: 0 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] as const }}
-            />
-
-            <div className="space-y-16">
-              {experiences.map((exp, index) => (
-                <motion.div
-                  key={exp.title + exp.company}
-                  variants={itemVariants}
-                  custom={index}
-                  className="relative pl-8 md:pl-0 md:grid md:grid-cols-12 gap-8 md:gap-16 items-start"
-                >
-                  {/* Desktop Timeline Dot */}
-                  <motion.div
-                    className="absolute top-2 w-3 h-3 rounded-full border-2 border-[var(--accent)] bg-[var(--background)] hidden md:block z-10"
-                    style={{ left: 'calc(30% - 6px)' }}
-                    initial={{ scale: 0 }}
-                    animate={isInView ? { scale: 1 } : { scale: 0 }}
-                    transition={{ delay: 0.3 + index * 0.2, duration: 0.4, type: "spring" }}
-                  >
-                   {exp.current && (
-                      <span className="absolute inset-0 rounded-full bg-[var(--accent)] animate-ping opacity-75" />
-                    )}
-                  </motion.div>
-
-                  {/* Mobile Timeline Dot */}
-                  <div className="absolute left-[-6.5px] top-2 w-3 h-3 rounded-full border-2 border-[var(--accent)] bg-[var(--background)] md:hidden">
+          {/* ── Mobile layout ── */}
+          <div className="md:hidden exp-mobile-wrapper">
+            {experiences.map((exp, index) => (
+              <motion.div
+                key={exp.title + exp.company + "-mobile"}
+                variants={itemVariants}
+                className="exp-mobile-item"
+              >
+                {/* Left: dot + line */}
+                <div className="exp-mobile-timeline">
+                  <div className="exp-mobile-dot">
                     {exp.current && (
                       <span className="absolute inset-0 rounded-full bg-[var(--accent)] animate-ping opacity-75" />
                     )}
                   </div>
+                  {index < experiences.length - 1 && (
+                    <div className="exp-mobile-line" />
+                  )}
+                </div>
 
-                  {/* Period */}
-                  <div className="md:col-span-4 md:text-right md:pr-12 pt-1.5">
-                    <span className="mono text-sm text-[var(--foreground-muted)] tracking-wide">
-                      {exp.period}
-                    </span>
+                {/* Right: content */}
+                <div className="exp-mobile-content">
+                  <span className="exp-mobile-period">{exp.period}</span>
+
+                  <div className="exp-mobile-title-row">
+                    <h3 className="exp-mobile-title">{exp.title}</h3>
+                    {exp.current && (
+                      <span className="exp-mobile-current-badge">Current</span>
+                    )}
                   </div>
 
-                  {/* Content */}
-                  <div className="md:col-span-8">
-                    <div className="flex flex-wrap items-center gap-3 mb-2">
-                      <h3 className="text-2xl font-medium text-[var(--foreground)]">
-                        {exp.title}
-                      </h3>
-                      {exp.current && (
-                        <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider rounded border border-[var(--accent)] text-[var(--accent)]">
-                          Current
-                        </span>
-                      )}
-                    </div>
-                    
-                    <p className="text-[var(--foreground-secondary)] font-medium mb-4">
-                      {exp.company} <span className="text-[var(--foreground-muted)] font-normal text-sm ml-2">in {exp.location}</span>
-                    </p>
-                    
-                    <p className="text-[var(--foreground-secondary)] leading-relaxed mb-6 max-w-2xl">
-                      {exp.description}
-                    </p>
+                  <p className="exp-mobile-company">
+                    {exp.company}{" "}
+                    <span className="exp-mobile-location">· {exp.location}</span>
+                  </p>
 
-                    <ul className="space-y-2">
-                      {exp.highlights.map((highlight) => (
-                        <li
-                          key={highlight}
-                          className="text-sm text-[var(--foreground-muted)] flex items-start gap-3"
-                        >
-                          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] mt-2 flex-shrink-0 opacity-50" />
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                  <p className="exp-mobile-description">{exp.description}</p>
+                </div>
+              </motion.div>
+            ))}
           </div>
+
+          {/* ── Desktop layout ── */}
+          <div className="hidden md:block layout-block">
+            {experiences.map((exp, index) => (
+              <motion.div
+                key={exp.title + exp.company + "-desktop"}
+                variants={itemVariants}
+                className="grid grid-cols-12 gap-0 items-start"
+              >
+                {/* Period — cols 1–4, right-aligned */}
+                <div className="col-span-4 experience-period">
+                  <span className="mono text-sm text-[var(--foreground-muted)] tracking-wide">
+                    {exp.period}
+                  </span>
+                </div>
+
+                {/* Dot + line — col 5, centered */}
+                <div className="col-span-1 seperator">
+                  <motion.div
+                    className="relative w-3 h-3 rounded-full border-2 border-[var(--accent)] bg-[var(--background)] z-10 mt-2 flex-shrink-0"
+                    initial={{ scale: 0 }}
+                    animate={isInView ? { scale: 1 } : { scale: 0 }}
+                    transition={{ delay: 0.3 + index * 0.2, duration: 0.4, type: "spring" }}
+                  >
+                    {exp.current && (
+                      <span className="absolute inset-0 rounded-full bg-[var(--accent)] animate-ping opacity-75" />
+                    )}
+                  </motion.div>
+                  {index < experiences.length - 1 && (
+                    <div className="w-px flex-1 bg-[var(--border)] mt-2 min-h-[120px]" />
+                  )}
+                </div>
+
+                {/* Content — cols 6–12 */}
+                <div className="col-span-7 experience-content">
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <h3 className="text-2xl font-medium text-[var(--foreground)]">
+                      {exp.title}
+                    </h3>
+                    {exp.current && (
+                      <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider rounded border border-[var(--accent)] text-[var(--accent)]">
+                        Current
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-[var(--foreground-secondary)] font-medium mb-4">
+                    {exp.company}{" "}
+                    <span className="text-[var(--foreground-muted)] font-normal text-sm ml-2">
+                      in {exp.location}
+                    </span>
+                  </p>
+
+                  <p className="text-[var(--foreground-secondary)] leading-relaxed max-w-2xl text-justify">
+                    {exp.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
         </motion.div>
       </div>
     </section>

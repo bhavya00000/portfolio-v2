@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 
-const words = ["Software Engineer", "Odoo Developer", "Full-Stack Builder", "Problem Solver"];
+const words = ["Full-Stack Developer", "ERP Engineer", "Problem Solver", "Clean Code Advocate"];
 const MotionLink = motion(Link);
 
 export default function Hero() {
@@ -124,8 +124,10 @@ export default function Hero() {
             className="flex flex-col gap-12"
           >
             <p className="text-lg md:text-xl text-[var(--foreground-muted)] max-w-2xl leading-relaxed">
-              I design and build clean, scalable systems with a focus on clarity and
-              impact. Currently crafting digital experiences with modern technologies.
+              I build reliable, well-architected software from backend APIs to
+              modern web interfaces. I care about clean code, good architecture,
+              and shipping things that actually work. Currently working full-time
+              as a Software Developer at Odoo.
             </p>
 
             <div className="flex flex-wrap gap-4">

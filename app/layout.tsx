@@ -7,20 +7,20 @@ import TimeDisplay from "@/components/TimeDisplay";
 import Background from "@/components/Background";
 
 export const metadata: Metadata = {
-  title: "Bhavya Mehta | Software Engineer & Full-Stack Developer",
-  description: "Portfolio of Bhavya Mehta - Computer Engineering graduate, Odoo Developer, and Full-Stack Engineer specializing in building clean, scalable systems.",
-  keywords: ["Software Engineer", "Full-Stack Developer", "Odoo Developer", "React", "Next.js", "Node.js", "Portfolio"],
+  title: "Bhavya Mehta",
+  description: "Hey, I'm Bhavya. I'm a software developer. I work across the full stack - backend services, databases, REST APIs, frontend interfaces and I'm comfortable picking up whatever the project needs.",
+  keywords: ["Software Developer", "Full-Stack Developer", "Python", "React", "Next.js", "Node.js", "Portfolio"],
   authors: [{ name: "Bhavya Mehta" }],
   openGraph: {
-    title: "Bhavya Mehta | Software Engineer & Full-Stack Developer",
-    description: "Building clean, scalable systems with a focus on clarity and impact.",
+    title: "Bhavya Mehta",
+    description: "Software Developer at Odoo. Building performant, well architected software.",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bhavya Mehta | Software Engineer",
-    description: "Building clean, scalable systems with a focus on clarity and impact.",
+    title: "Bhavya Mehta",
+    description: "Software Developer at Odoo. Building performant, well architected software.",
   },
   robots: {
     index: true,

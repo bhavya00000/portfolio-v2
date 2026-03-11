@@ -30,17 +30,23 @@ export default function TimeDisplay() {
     if (!mounted) return null;
 
     return (
-        <div className="fixed top-6 right-6 z-50 pointer-events-none mix-blend-difference text-white md:mix-blend-normal md:text-[var(--foreground-muted)]">
+        <div className="fixed top-6 right-6 z-50 pointer-events-none">
             <AnimatePresence mode="wait">
                 <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.5 }}
-                    className="mono text-sm font-medium tracking-wide"
+                    className="mono text-sm font-medium tracking-wide px-3 py-1.5 rounded-lg"
+                    style={{
+                        background: 'rgba(255,255,255,0.08)',
+                        backdropFilter: 'blur(12px)',
+                        WebkitBackdropFilter: 'blur(12px)',
+                        border: '1px solid var(--border)',
+                    }}
                 >
-                    <span className="opacity-60 mr-2">IST</span>
                     {time}
+                    <span className="opacity-80 mr-2"> IST</span>
                 </motion.div>
             </AnimatePresence>
         </div>
