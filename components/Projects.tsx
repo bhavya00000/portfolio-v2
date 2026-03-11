@@ -484,6 +484,7 @@ export default function Projects() {
             cardWidth={layout.cardWidth}
             gap={layout.gap}
             onOpen={handleCardOpen}
+            openProject={openProject}
           />
         ))}
       </div>
